@@ -2826,6 +2826,11 @@ DOWN_PATCHES = tuple(
   };
   closeDown = () => {
     this._downTicket = (this._downTicket || 0) + 1;
+    // The link in the search field has done its job; leave it empty for the next one.
+    const input = this.rootRef.current
+      && this.rootRef.current.querySelector('.hdr-search input[name=q]');
+    if (input) input.value = '';
+    this.closeSuggest();
     this.setState({ down: null });
   };
   downZip = () => {
