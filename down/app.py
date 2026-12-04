@@ -353,7 +353,7 @@ def zip_files():
         for i, f in enumerate(files, 1):
             _check_cdn_url(f.get("url", ""))
             name = _safe_name(f.get("filename"), f"media_{i}")
-            if f.get("merge") or _is_youtube(f.get("url", "")):
+            if f.get("merge") or _is_page_url(f.get("url", "")):
                 path, tmp = _merged(f["url"], f.get("format") or "video")
                 try:
                     zf.write(path, name)
